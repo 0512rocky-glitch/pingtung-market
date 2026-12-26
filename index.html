@@ -7,7 +7,7 @@
 /* layout: desktop = phone frame beside a short note; phone = the app itself, full width */
 :root{--bg:#EEF0FB;--ink:#1F2C93;--blue:#2A3BD6;--navy:#15206B;--yellow:#F2C230;--grey:#5A6190;
   --sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;--disp:'Space Grotesk','Noto Sans TC',sans-serif}
-html,body{height:100%}
+html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box}
 .wrap{display:flex;gap:56px;align-items:center;justify-content:center;min-height:100%;padding-block:32px;flex-wrap:wrap}
@@ -19,7 +19,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
 .tabs button[aria-pressed="true"]{background:var(--blue);color:#fff}
 .small{font-size:13px;color:var(--grey)}
 .device{width:414px;height:888px;border-radius:62px;background:linear-gradient(145deg,#3A4060,#12152A 45%,#2A2F4C);padding:12px;box-shadow:0 50px 90px -30px rgba(21,32,107,.45);flex:none;transform-origin:top center}
-.screen{width:390px;height:864px;border-radius:50px;background:#fff;overflow:hidden;position:relative}
+.screen{width:390px;height:864px;border-radius:50px;background:#fff;display:flow-root;overflow:hidden;overflow:clip;position:relative}
 .app{width:390px;height:844px;position:relative;margin-top:20px;transform-origin:0 0}
 .scr{position:absolute;inset:0}
 .tap{cursor:pointer}
@@ -33,18 +33,68 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
   .screen{width:100%;border-radius:0;height:auto}
   .app{margin-top:0}
   .mtabs{display:flex!important}
+  .scr>div:last-child{border-radius:0!important}
+  .scr>div[style*="bottom:26px"]{border-radius:16px!important}
 }
 .mtabs{display:none;gap:8px;justify-content:center;padding:10px 16px;background:var(--bg)}
 .mtabs button{font:700 14px var(--sans);height:34px;padding:0 14px;border-radius:17px;border:1.5px solid var(--blue);background:#fff;color:var(--blue)}
 .mtabs button[aria-pressed="true"]{background:var(--blue);color:#fff}
 @media (prefers-reduced-motion:no-preference){.scr{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}}}
+/* stall lists: the visitor picks, nothing is matched for them */
+button{font-family:var(--sans)}
+[hidden]{display:none!important}
+#q{flex:1;min-width:0;border:0;outline:0;background:none;font:400 16px var(--sans);color:var(--ink);padding:0;height:44px;-webkit-appearance:none}
+#q::placeholder{color:var(--grey);opacity:1;font-size:15px}
+.chip{height:38px;padding:0 15px;border-radius:19px;font:700 15px var(--sans);white-space:nowrap;border:1.5px solid #C9CEF3;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#map{margin-top:14px;width:358px;height:232px;border-radius:16px;background:var(--bg);position:relative}
+.hall{position:absolute;width:140px;height:92px;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3;padding:9px 11px;font-size:13px;font-weight:700;line-height:18px;white-space:nowrap}
+.hall span{font-weight:500;color:var(--grey)}
+.hall .cells{display:flex;gap:8px;margin-top:20px}
+.hall.on{border:2.5px solid var(--blue);padding:8px 10px}
+.hall.off{color:#6A7097}.hall.off .cells{opacity:.35}
+.dot{position:absolute;left:164px;top:101px;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}
+.dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--blue)}
+#list{height:194px;overflow-y:auto}
+.row{display:flex;align-items:center;gap:14px;width:100%;height:62px;border:0;border-bottom:1px solid #C9CEF3;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer}
+.mid{flex:1;min-width:0}
+.nm{display:block;font-size:17px;font-weight:700;line-height:24px;white-space:nowrap}
+.sb{display:block;font-size:13px;color:var(--grey);line-height:18px;white-space:nowrap}
+.st{font-size:15px;font-weight:700;white-space:nowrap}
+.sym{flex:none;border-radius:4px;background:#fff;border:2px solid #1F2C93;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--disp);color:var(--grey)}
+.sym.f{background:var(--blue);border-color:var(--blue)}
+.sym.h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:var(--yellow)}
+.sym.e{border-color:#8A90AE}.sym.u{border:2px dashed #8A90AE}
+.st small{display:block;font-weight:400;font-size:12px;line-height:18px;color:var(--grey)}.pick .st{text-align:right}
+.st.f{color:var(--blue)}.st.h{color:#8A6100}.st.e,.st.u{color:var(--grey)}
+.pick{display:flex;align-items:center;gap:12px;width:100%;height:72px;margin-bottom:10px;padding:0 14px;border-radius:14px;border:1.5px solid #C9CEF3;background:#fff;text-align:left;color:var(--ink);cursor:pointer}
+.pick[aria-checked="true"]{background:var(--bg);border:2px solid var(--blue);padding:0 13.5px}
+.pick[aria-disabled="true"]{cursor:default}.pick[aria-disabled="true"] .nm{color:var(--grey)}
+.radio{flex:none;width:26px;height:26px;border-radius:13px;border:2px solid #8A90AE;display:flex;align-items:center;justify-content:center;font:900 15px/1 var(--sans);color:#fff}
+[aria-checked="true"] .radio{background:var(--blue);border-color:var(--blue)}
+[aria-checked="true"] .radio::after{content:"✓"}
+[aria-disabled="true"] .radio{visibility:hidden}
+#picklist{max-height:476px;overflow-y:auto}
+.go{display:block;width:100%;height:58px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:900 19px var(--sans);cursor:pointer}
+.go.wait{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.back{display:flex;align-items:center;gap:4px;height:36px;border:0;background:none;padding:0;font:700 15px var(--sans);color:var(--blue);cursor:pointer}
+.good{height:60px;margin-bottom:8px}
+.bigcard{margin-top:16px;padding:12px 14px 14px;border-radius:20px;background:var(--bg)}
+#biglist{margin-top:8px;max-height:248px;overflow-y:auto}
+#biglist .pick{height:70px;margin-bottom:8px}
+#biglist .pick[aria-checked="true"]{background:#fff;border-width:3px;padding:0 12.5px}
+#biglist .nm{font-size:22px;line-height:30px}#biglist .sb{font-size:16px;line-height:22px}#biglist .st{font-size:18px}
+.bigcard .go{height:54px;font-size:21px;margin-top:4px}
+#bigcats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#bigcats .chip{height:58px;border-radius:16px;font-size:22px;font-weight:900;padding:0;border-width:2px}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 </style>
 </head><body>
 <div class="wrap">
   <div class="note">
     <div class="small">屏東中央市場導覽站｜風光傘亭</div>
     <h1>scan &amp; find.</h1>
-    <p>這是掃導覽柱 QR 之後打開的手機網頁原型，不用下載 App。點點看：攤位 → 預訂留貨 → 取貨號碼。</p>
+    <p>這是掃導覽柱 QR 之後打開的手機網頁原型，不用下載 App。點點看：搜尋「虱目魚」→ 自己選一攤 → 預訂留貨 → 取貨號碼。</p>
     <div class="tabs" role="group" aria-label="切換角色">
       <button type="button" id="t-user" aria-pressed="true">民眾</button>
       <button type="button" id="t-big" aria-pressed="false">大字模式</button>
@@ -67,41 +117,32 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
   <div style="font-size:31px;font-weight:900;color:#2A3BD6;line-height:42px;margin-top:8px;white-space:nowrap">今天，誰還有貨？</div>
   <div style="margin-top:2px"><svg width="200" height="16" viewBox="0 0 300 16" preserveAspectRatio="none" style="display:block"><path d="M3 10 C 45 3, 90 14, 135 8 S 215 3, 255 9 S 290 11, 297 6" fill="none" stroke="#F2C230" stroke-width="4.5" stroke-linecap="round"/></svg></div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:16px;height:52px;border:2px solid #2A3BD6;border-radius:16px;box-sizing:border-box;padding:0 6px 0 14px">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="flex:1;font-size:15px;color:#5A6190;white-space:nowrap">搜尋：虱目魚、青菜、鴨肉飯</span>
-    <div style="width:40px;height:40px;border-radius:12px;background:#2A3BD6;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜尋想買的東西" placeholder="搜尋：虱目魚、青菜、鴨肉飯">
+    <div id="mic" aria-label="用說的找" style="width:40px;height:40px;border-radius:12px;background:#2A3BD6;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
   </div>
-  <div style="display:flex;gap:8px;margin-top:12px"><div style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;border:1.5px solid #C9CEF3;color:#1F2C93;box-sizing:border-box">全部</div><div style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;background:#2A3BD6;color:#fff">魚肉</div><div style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;border:1.5px solid #C9CEF3;color:#1F2C93;box-sizing:border-box">蔬果</div><div style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;border:1.5px solid #C9CEF3;color:#1F2C93;box-sizing:border-box">小吃</div><div style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;border:1.5px solid #C9CEF3;color:#1F2C93;box-sizing:border-box">乾貨</div></div>
-  <div style="margin-top:14px"><div style="width:358px;height:232px;border-radius:16px;background:#EEF0FB;position:relative;flex:none"><div style="position:absolute;left:12px;top:12px;width:140px;height:92px;box-sizing:border-box;border-radius:10px;background:#fff;border:2.5px solid #2A3BD6"></div><div style="position:absolute;left:24px;top:21px;font-size:13px;font-weight:700;line-height:18px;color:#1F2C93;white-space:nowrap">第一商場<span style="font-weight:500;color:#5A6190">　魚肉</span></div><div style="position:absolute;left:24px;top:60px"><div style="width:24px;height:24px;border-radius:4px;background:#2A3BD6;flex:none"></div></div><div style="position:absolute;left:56px;top:60px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #1F2C93;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:#F2C230"></div></div></div><div style="position:absolute;left:88px;top:60px"><div style="width:24px;height:24px;border-radius:4px;background:#2A3BD6;flex:none"></div></div><div style="position:absolute;left:120px;top:60px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #8A90AE;box-sizing:border-box;background:#fff;flex:none"></div></div><div style="position:absolute;left:206px;top:12px;width:140px;height:92px;box-sizing:border-box;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3"></div><div style="position:absolute;left:218px;top:21px;font-size:13px;font-weight:700;line-height:18px;color:#8A90AE;white-space:nowrap">第二商場<span style="font-weight:500;color:#8A90AE">　蔬果</span></div><div style="position:absolute;left:218px;top:60px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:250px;top:60px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #C9CEF3;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:#F8E7A8"></div></div></div><div style="position:absolute;left:282px;top:60px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #DADDEA;box-sizing:border-box;background:#fff;flex:none"></div></div><div style="position:absolute;left:314px;top:60px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:12px;top:128px;width:140px;height:92px;box-sizing:border-box;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3"></div><div style="position:absolute;left:24px;top:137px;font-size:13px;font-weight:700;line-height:18px;color:#8A90AE;white-space:nowrap">第三商場<span style="font-weight:500;color:#8A90AE">　小吃</span></div><div style="position:absolute;left:24px;top:176px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #C9CEF3;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:#F8E7A8"></div></div></div><div style="position:absolute;left:56px;top:176px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:88px;top:176px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:120px;top:176px"><div style="width:24px;height:24px;border-radius:4px;border:2px dashed #DADDEA;box-sizing:border-box;background:#fff;flex:none;display:flex;align-items:center;justify-content:center"><span style="font:700 13px/1 'Space Grotesk';color:#DADDEA">?</span></div></div><div style="position:absolute;left:206px;top:128px;width:140px;height:92px;box-sizing:border-box;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3"></div><div style="position:absolute;left:218px;top:137px;font-size:13px;font-weight:700;line-height:18px;color:#8A90AE;white-space:nowrap">第四商場<span style="font-weight:500;color:#8A90AE">　乾貨</span></div><div style="position:absolute;left:218px;top:176px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:250px;top:176px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:282px;top:176px"><div style="width:24px;height:24px;border-radius:4px;border:2px solid #DADDEA;box-sizing:border-box;background:#fff;flex:none"></div></div><div style="position:absolute;left:314px;top:176px"><div style="width:24px;height:24px;border-radius:4px;background:#C9CEF3;flex:none"></div></div><div style="position:absolute;left:162px;top:99px;width:34px;height:34px;border-radius:17px;background:#F2C230;border:3px solid #2A3BD6;box-sizing:border-box"></div><div style="position:absolute;left:175px;top:112px;width:8px;height:8px;border-radius:4px;background:#2A3BD6"></div></div></div>
+  <div id="chips" style="display:flex;gap:8px;margin-top:12px"></div>
+  <div id="map"></div>
   <div style="margin-top:10px"><div style="display:flex;gap:12px;align-items:center"><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;background:#2A3BD6;flex:none"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">還有</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px solid #1F2C93;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#F2C230"></div></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">剩不多</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px solid #8A90AE;box-sizing:border-box;background:#fff;flex:none"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">賣完</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px dashed #8A90AE;box-sizing:border-box;background:#fff;flex:none;display:flex;align-items:center;justify-content:center"><span style="font:700 7px/1 'Space Grotesk';color:#8A90AE">?</span></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">未確認</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:50%;background:#F2C230;border:2px solid #2A3BD6;box-sizing:border-box"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">你在傘下</span></div></div></div>
-  <div style="font-size:14px;font-weight:700;color:#5A6190;margin-top:16px;line-height:20px">魚肉｜離你最近</div>
-  <div><div style="display:flex;align-items:center;gap:14px;height:62px;border-bottom:1px solid #C9CEF3">
-      <div style="width:26px;height:26px;border-radius:4px;background:#2A3BD6;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;color:#1F2C93;line-height:24px;white-space:nowrap">虱目魚攤</div>
-      <div style="font-size:13px;color:#5A6190;line-height:18px;white-space:nowrap">第一商場｜走 2 分鐘</div></div>
-      <div style="font-size:15px;font-weight:700;color:#2A3BD6;white-space:nowrap">還有</div></div><div style="display:flex;align-items:center;gap:14px;height:62px;border-bottom:1px solid #C9CEF3">
-      <div style="width:26px;height:26px;border-radius:4px;border:2px solid #1F2C93;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:11px;background:#F2C230"></div></div><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;color:#1F2C93;line-height:24px;white-space:nowrap">鮮魚攤</div>
-      <div style="font-size:13px;color:#5A6190;line-height:18px;white-space:nowrap">第一商場｜走 2 分鐘</div></div>
-      <div style="font-size:15px;font-weight:700;color:#8A6100;white-space:nowrap">剩不多</div></div><div style="display:flex;align-items:center;gap:14px;height:62px;border-bottom:1px solid #C9CEF3">
-      <div style="width:26px;height:26px;border-radius:4px;background:#2A3BD6;flex:none"></div><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;color:#1F2C93;line-height:24px;white-space:nowrap">黑豬肉攤</div>
-      <div style="font-size:13px;color:#5A6190;line-height:18px;white-space:nowrap">第一商場｜走 3 分鐘</div></div>
-      <div style="font-size:15px;font-weight:700;color:#2A3BD6;white-space:nowrap">還有</div></div></div>
-</div><div style="position:absolute;left:0;right:0;bottom:0;height:68px;background:#15206B;border-radius:0 0 48px 48px;display:flex;align-items:center;gap:10px;padding:0 22px 6px;box-sizing:border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg><span style="color:#fff;font-size:16px;font-weight:700;white-space:nowrap">往屏東車站　下一班 6 分鐘</span><span style="margin-left:auto;color:#F2C230;font:700 17px Space Grotesk">32°C</span></div></section><section class="scr" id="s-stall" hidden>
+  <div id="listhead" style="font-size:14px;font-weight:700;color:#5A6190;margin-top:16px;line-height:20px"></div>
+  <div id="list"></div>
+</div><div style="position:absolute;left:0;right:0;bottom:0;height:68px;background:#15206B;border-radius:0 0 48px 48px;display:flex;align-items:center;gap:10px;padding:0 22px 6px;box-sizing:border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg><span style="color:#fff;font-size:16px;font-weight:700;white-space:nowrap">往屏東車站　下一班 6 分鐘</span><span style="margin-left:auto;color:#F2C230;font:700 17px Space Grotesk">32°C</span></div></section><section class="scr" id="s-pick" hidden>
 <div style="position:absolute;left:16px;right:16px;top:22px">
-  <div style="display:flex;align-items:center;gap:4px;height:36px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M15 5l-7 7 7 7"/></svg><span style="font-size:15px;font-weight:700;color:#2A3BD6">回地圖</span></div>
+  <button type="button" id="pickback" class="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M15 5l-7 7 7 7"/></svg>回地圖</button>
+  <div id="pickhead" style="font-size:31px;font-weight:900;color:#2A3BD6;line-height:42px;margin-top:8px"></div>
+  <div id="picksub" style="font-size:15px;color:#5A6190;line-height:22px;margin:4px 0 18px"></div>
+  <div id="picklist" class="picks" role="radiogroup" aria-label="選一攤"></div>
+  <p id="picknote" style="font-size:13px;color:#5A6190;line-height:20px;margin:10px 0 0">依走路距離排，一樣遠的攤位每天輪流排前面，不收費、不置頂。</p>
+</div>
+<button type="button" id="pickgo" class="go" style="position:absolute;left:16px;right:16px;bottom:26px;width:auto"></button></section><section class="scr" id="s-stall" hidden>
+<div style="position:absolute;left:16px;right:16px;top:22px">
+  <div style="display:flex;align-items:center;gap:4px;height:36px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M15 5l-7 7 7 7"/></svg><span style="font-size:15px;font-weight:700;color:#2A3BD6"><span id="backlabel">回地圖</span></span></div>
   <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-    <div style="height:26px;padding:0 10px;border-radius:13px;background:#EEF0FB;display:flex;align-items:center;font-size:13px;font-weight:700;color:#2A3BD6;white-space:nowrap">第一商場</div>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap">從傘亭走 2 分鐘</span></div>
+    <div style="height:26px;padding:0 10px;border-radius:13px;background:#EEF0FB;display:flex;align-items:center;font-size:13px;font-weight:700;color:#2A3BD6;white-space:nowrap" id="stallhall">第一商場</div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallwalk">從傘亭走 2 分鐘</span></div>
   <div style="font-size:34px;font-weight:900;color:#2A3BD6;line-height:46px;margin-top:8px;white-space:nowrap" id="stallname">虱目魚攤</div>
-  <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap">攤商 8 分鐘前更新</span></div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallupd">攤商 8 分鐘前更新</span></div>
   <div style="font-size:16px;font-weight:700;color:#1F2C93;margin:20px 0 10px;line-height:22px">選你要留的貨</div>
-  <div style="display:flex;align-items:center;gap:14px;height:60px;padding:0 14px;border-radius:14px;box-sizing:border-box;background:#EEF0FB;border:2px solid #2A3BD6;margin-bottom:8px">
-          <div style="width:24px;height:24px;border-radius:4px;background:#2A3BD6;flex:none"></div><div style="flex:1;font-size:17px;font-weight:700;color:#1F2C93;white-space:nowrap">虱目魚肚</div>
-          <div style="font-size:14px;font-weight:700;color:#2A3BD6;white-space:nowrap">還有</div><div style="width:26px;height:26px;border-radius:13px;background:#2A3BD6;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><div style="display:flex;align-items:center;gap:14px;height:60px;padding:0 14px;border-radius:14px;box-sizing:border-box;border:1.5px solid #C9CEF3;margin-bottom:8px">
-          <div style="width:24px;height:24px;border-radius:4px;border:2px solid #1F2C93;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:#F2C230"></div></div><div style="flex:1;font-size:17px;font-weight:700;color:#1F2C93;white-space:nowrap">虱目魚皮</div>
-          <div style="font-size:14px;font-weight:700;color:#8A6100;white-space:nowrap">剩不多</div><div style="width:26px;height:26px;border-radius:13px;border:2px solid #C9CEF3;box-sizing:border-box"></div></div><div style="display:flex;align-items:center;gap:14px;height:60px;padding:0 14px;border-radius:14px;box-sizing:border-box;border:1.5px solid #C9CEF3;margin-bottom:8px">
-          <div style="width:24px;height:24px;border-radius:4px;background:#2A3BD6;flex:none"></div><div style="flex:1;font-size:17px;font-weight:700;color:#1F2C93;white-space:nowrap">魚丸</div>
-          <div style="font-size:14px;font-weight:700;color:#2A3BD6;white-space:nowrap">還有</div><div style="width:26px;height:26px;border-radius:13px;border:2px solid #C9CEF3;box-sizing:border-box"></div></div><div style="display:flex;align-items:center;gap:14px;height:60px;padding:0 14px;border-radius:14px;box-sizing:border-box;border:1.5px solid #C9CEF3;margin-bottom:8px">
-          <div style="width:24px;height:24px;border-radius:4px;border:2px solid #8A90AE;box-sizing:border-box;background:#fff;flex:none"></div><div style="flex:1;font-size:17px;font-weight:700;color:#5A6190;white-space:nowrap">魚頭</div>
-          <div style="font-size:14px;font-weight:700;color:#5A6190;white-space:nowrap">賣完</div><div style="width:26px;height:26px;border-radius:13px;border:2px solid #DADDEA;box-sizing:border-box"></div></div>
+  <div id="goods"></div>
   <div style="font-size:16px;font-weight:700;color:#1F2C93;margin:16px 0 10px;line-height:22px">什麼時候來拿？</div>
   <div style="display:flex;gap:8px"><div style="flex:1;height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;border:1.5px solid #C9CEF3;color:#1F2C93"><span style="font:700 17px/20px Space Grotesk">12:00</span><span style="font-size:11px;line-height:14px;white-space:nowrap">午休</span></div><div style="flex:1;height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;background:#2A3BD6;color:#fff"><span style="font:700 17px/20px Space Grotesk">17:30</span><span style="font-size:11px;line-height:14px;white-space:nowrap">下班</span></div><div style="flex:1;height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;border:1.5px solid #C9CEF3;color:#1F2C93"><span style="font:700 17px/20px Space Grotesk">19:00</span><span style="font-size:11px;line-height:14px;white-space:nowrap">晚市</span></div></div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap">不用線上付款，到攤位報號碼再付錢</span></div>
@@ -117,8 +158,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
     <div style="font-size:14px;font-weight:700;color:#5A6190;line-height:20px">取貨號碼</div>
     <div style="font:700 104px/112px Space Grotesk;color:#2A3BD6;letter-spacing:-2px;margin-top:6px">A27</div>
     <div style="width:84%;height:1.5px;background:#C9CEF3;margin:12px 0 14px"></div>
-    <div style="font-size:18px;font-weight:700;color:#1F2C93;line-height:26px;white-space:nowrap">虱目魚肚　1 份</div>
-    <div style="font-size:14px;color:#5A6190;line-height:22px;white-space:nowrap">虱目魚攤｜第一商場</div>
+    <div style="font-size:18px;font-weight:700;color:#1F2C93;line-height:26px;white-space:nowrap" id="donegoods">虱目魚肚　1 份</div>
+    <div style="font-size:14px;color:#5A6190;line-height:22px;white-space:nowrap" id="donestall">虱目魚攤｜第一商場</div>
     <div style="display:flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:17px;background:#EEF0FB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:14px;font-weight:700;color:#2A3BD6;white-space:nowrap">今天 17:30 來拿，留到 17:45</span></div>
   </div>
   <div style="font-size:13px;color:#5A6190;line-height:20px;margin-top:14px;white-space:nowrap">超過時間沒來拿，會自動取消並通知攤商</div>
@@ -136,14 +177,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
   <div style="display:flex;align-items:center;gap:16px;margin-top:16px;height:96px;border-radius:24px;background:#2A3BD6;padding:0 22px;box-sizing:border-box">
     <div style="width:60px;height:60px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
     <div><div style="font-size:24px;font-weight:900;color:#fff;line-height:32px">按一下，說說看</div><div style="font-size:16px;color:#fff;line-height:22px">也可以請志工幫忙</div></div></div>
-  <div style="margin-top:18px;padding:16px 18px;border-radius:20px;background:#EEF0FB">
-    <div style="font-size:17px;color:#5A6190;line-height:26px">你說：「今天的虱目魚還有嗎？」</div>
-    <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><div style="width:40px;height:40px;border-radius:6px;background:#2A3BD6;flex:none"></div><div style="font-size:30px;font-weight:900;color:#2A3BD6;line-height:38px">還有！</div></div>
-    <div style="font-size:21px;font-weight:700;color:#1F2C93;line-height:32px;margin-top:8px">虱目魚攤，第一商場</div>
-    <div style="font-size:19px;color:#1F2C93;line-height:28px">從傘亭走 2 分鐘</div>
-    <div style="height:56px;border-radius:16px;background:#2A3BD6;margin-top:12px;display:flex;align-items:center;justify-content:center"><span style="font-size:21px;font-weight:900;color:#fff">幫我留一份</span></div>
+  <div class="bigcard">
+    <div id="bigsaid" style="font-size:17px;color:#5A6190;line-height:26px"></div>
+    <div id="bighead" style="font-size:25px;font-weight:900;color:#2A3BD6;line-height:36px"></div>
+    <div id="biglist" class="picks" role="radiogroup" aria-label="選一攤"></div>
+    <button type="button" id="biggo" class="go"></button>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px"><div style="height:84px;border-radius:18px;border:2px solid #C9CEF3;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#1F2C93">魚肉</div><div style="height:84px;border-radius:18px;border:2px solid #C9CEF3;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#1F2C93">蔬果</div><div style="height:84px;border-radius:18px;border:2px solid #C9CEF3;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#1F2C93">小吃</div><div style="height:84px;border-radius:18px;border:2px solid #C9CEF3;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#1F2C93">乾貨</div></div>
+  <div id="bigcats"></div>
 </div><div style="position:absolute;left:0;right:0;bottom:0;height:68px;background:#15206B;border-radius:0 0 48px 48px;display:flex;align-items:center;gap:10px;padding:0 22px 6px;box-sizing:border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg><span style="color:#fff;font-size:16px;font-weight:700;white-space:nowrap">往屏東車站　下一班 6 分鐘</span><span style="margin-left:auto;color:#F2C230;font:700 17px Space Grotesk">32°C</span></div></section><section class="scr" id="s-vendor" hidden>
 <div style="position:absolute;left:16px;right:16px;top:22px">
   <div style="display:flex;align-items:center;justify-content:space-between;height:36px">
@@ -163,44 +203,109 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);padding-left:
 </div>
 <script>
 const $=s=>document.querySelector(s), all=(r,s)=>[...r.querySelectorAll(s)];
-function show(k){all(document,'.scr').forEach(e=>e.hidden=e.id!=='s-'+k);
-  const role=k==='vendor'?'vendor':k==='big'?'big':'user';
+function show(k){$('#screen').scrollTo(0,0);all(document,'.scr').forEach(e=>e.hidden=e.id!=='s-'+k);
+  if(k==='big')mode='big';else if(k==='home')mode='user';
+  const role=k==='vendor'?'vendor':mode;
   ['user','big','vendor'].forEach(r=>{['t-','m-'].forEach(p=>{const b=$('#'+p+r);if(b)b.setAttribute('aria-pressed',r===role)})})}
 function find(scr,txt){ // smallest element whose own text equals txt
   return all($('#s-'+scr),'*').filter(e=>e.children.length===0&&e.textContent.trim()===txt)[0]}
 function tap(el,fn){if(!el)return;el.classList.add('tap');el.tabIndex=0;el.setAttribute('role','button');
   el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
 function up(el,n){for(let i=0;i<n&&el;i++)el=el.parentElement;return el}
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#app').appendChild(t);setTimeout(()=>t.remove(),1600)}
-// home
-['虱目魚攤','鮮魚攤','黑豬肉攤'].forEach(n=>tap(up(find('home',n),2),()=>{$('#stallname').textContent=n;const d=all($('#s-done'),'div').find(x=>x.children.length===0&&/｜第一商場$/.test(x.textContent.trim()));if(d)d.textContent=n+'｜第一商場';show('stall')}));
+function toast(msg){all(document,'.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;$('#app').appendChild(t);setTimeout(()=>t.remove(),1800)}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---- sample data (示意資料). State: f 還有, h 剩不多, e 賣完, u 未確認
+const LABEL={f:'還有',h:'剩不多',e:'賣完',u:'未確認'}, HALL={魚肉:'第一商場',蔬果:'第二商場',小吃:'第三商場',乾貨:'第四商場'}, CATS=Object.keys(HALL);
+const STALLS=[
+ ['虱目魚攤','魚肉',2,8,{虱目魚肚:'f',虱目魚皮:'h',虱目魚丸:'f',虱目魚頭:'e'}],
+ ['鮮魚攤','魚肉',2,15,{虱目魚:'h',吳郭魚:'f',透抽:'h',蝦仁:'e'}],
+ ['黑豬肉攤','魚肉',3,20,{五花肉:'f',豬絞肉:'f',排骨:'h',豬腳:'e'}],
+ ['阿興魚攤','魚肉',4,5,{虱目魚:'e',白帶魚:'e',魚漿:'e'}],
+ ['小農青菜攤','蔬果',2,12,{青菜:'f',地瓜葉:'f',絲瓜:'h',香菜:'e'}],
+ ['阿春菜攤','蔬果',3,6,{青菜:'h',高麗菜:'h',蔥:'e'}],
+ ['水果攤','蔬果',4,18,{香蕉:'f',蓮霧:'h',芭樂:'f'}],
+ ['鴨肉飯攤','小吃',2,10,{鴨肉飯:'h',鴨肉湯:'h',燙青菜:'e'}],
+ ['肉圓攤','小吃',3,7,{肉圓:'f',四神湯:'f'}],
+ ['綠豆湯攤','小吃',3,130,{綠豆湯:'u',粉圓:'u'}],
+ ['南北貨行','乾貨',3,25,{香菇:'f',蝦米:'f',紅豆:'h'}],
+ ['米糧行','乾貨',4,30,{白米:'f',紅豆:'f',麵線:'f'}],
+].map(([name,cat,walk,upd,goods])=>({name,cat,walk,upd,goods,hall:HALL[cat]}));
+const best=ss=>['f','h','u','e'].find(x=>ss.includes(x));
+const ago=m=>m<60?`${m} 分鐘前更新`:`${Math.floor(m/60)} 小時沒更新`;
+// nearest first; stalls at the same distance take turns being first, one step per day
+function order(list){const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),out=[];
+  [...new Set(list.map(x=>x.s.walk))].sort((a,b)=>a-b).forEach(w=>{const g=list.filter(x=>x.s.walk===w),k=day%g.length;out.push(...g.slice(k),...g.slice(0,k))});return out}
+const byCat=c=>order(STALLS.filter(s=>c==='全部'||s.cat===c).map(s=>({s,st:best(Object.values(s.goods))})));
+const byItem=q=>order(STALLS.map(s=>({s,st:best(Object.keys(s.goods).filter(g=>g.includes(q)).map(g=>s.goods[g]))})).filter(x=>x.st));
+const sym=(k,n)=>`<span class="sym ${k}" aria-hidden="true" style="width:${n}px;height:${n}px">${k==='u'?'?':''}</span>`;
+
+let mode='user', stall=null, backTo='home', slot='17:30';
+// ---- one chooser, used by the normal and the large-type screens. Nothing is preselected.
+function chooser(list,go,onGo){let items=[],sel=null;
+  function btn(){go.textContent=sel?`跟${sel.name}留一份`:'先選一攤';go.classList.toggle('wait',!sel)}
+  go.addEventListener('click',()=>sel?onGo(sel):toast(items.some(x=>'fh'.includes(x.st))?'先選一攤':'現在沒有可以留貨的攤位'));
+  return data=>{items=data;sel=null;list.innerHTML='';list.scrollTop=0;
+    items.forEach(({s,st})=>{const ok='fh'.includes(st),b=document.createElement('button');b.type='button';b.className='pick';
+      b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.setAttribute('aria-disabled',!ok);
+      b.innerHTML=`${sym(st,26)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${s.hall}｜走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}${mode==='big'?'':`<small>${ago(s.upd)}</small>`}</span><span class="radio" aria-hidden="true"></span>`;
+      b.addEventListener('click',()=>{if(!ok){toast(st==='e'?`${s.name}賣完了，要不要換一攤由你決定`:`${s.name}還沒更新，請到攤位問問看`);return}
+        sel=s;all(list,'.pick').forEach(x=>x.setAttribute('aria-checked',x===b));btn()});
+      list.appendChild(b)});btn()}}
+let query='';
+const fillPick=chooser($('#picklist'),$('#pickgo'),s=>openStall(s,'pick'));
+const fillBig=chooser($('#biglist'),$('#biggo'),s=>bigQuery?finish(s,[bigQuery]):openStall(s,'big'));
+function search(q){q=q.trim();if(!q){$('#q').focus();return}
+  query=q;const r=byItem(q);show('pick');fillPick(r);
+  $('#pickhead').textContent=r.length?`${q}，${r.length} 攤有賣`:`找不到「${q}」`;
+  $('#picksub').textContent=r.length?'要跟哪一攤買，由你選。':'換個說法試試，或到傘亭請志工幫忙。';
+  $('#picknote').hidden=$('#pickgo').hidden=!r.length}
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur();search(e.target.value)}});
+tap($('#mic'),()=>{$('#q').value='虱目魚';search('虱目魚');toast('原型：示範說「虱目魚」')});
+$('#pickback').addEventListener('click',()=>show('home'));
+// ---- home
+function chips(box,names,cur,fn){box.innerHTML='';names.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.addEventListener('click',()=>fn(n));box.appendChild(b)})}
+function home(cat){
+  chips($('#chips'),['全部',...CATS],cat,home);
+  $('#map').innerHTML=CATS.map((c,i)=>`<div class="hall ${cat==='全部'||cat===c?'on':'off'}" style="left:${i%2?206:12}px;top:${i>1?128:12}px">${HALL[c]}<span>　${c}</span><div class="cells">${STALLS.filter(s=>s.cat===c).map(s=>sym(best(Object.values(s.goods)),24)).join('')}</div></div>`).join('')+'<div class="dot"></div>';
+  const r=byCat(cat);$('#listhead').textContent=`${cat==='全部'?'全部攤位':cat}｜${r.length} 攤，離你最近排前面`;
+  const L=$('#list');L.innerHTML='';L.scrollTop=0;
+  r.forEach(({s,st})=>{const b=document.createElement('button');b.type='button';b.className='row';
+    b.innerHTML=`${sym(st,26)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${s.hall}｜走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}</span>`;
+    b.addEventListener('click',()=>openStall(s,'home'));L.appendChild(b)})}
+home('魚肉');
 tap(up(find('home','大字'),1),()=>show('big'));
-all($('#s-home'),'div').filter(d=>/^(全部|魚肉|蔬果|小吃|乾貨)$/.test(d.textContent.trim())&&d.style.borderRadius==='19px').forEach((c,_,arr)=>tap(c,()=>{
-  arr.forEach(x=>{x.style.background='';x.style.color='#1F2C93';x.style.border='1.5px solid #C9CEF3'});c.style.background='#2A3BD6';c.style.color='#fff';c.style.border='none'}));
-// stall
-tap(up(find('stall','回地圖'),1),()=>show('home'));
-const rows=all($('#s-stall'),'div').filter(d=>d.style.height==='60px'&&d.style.borderRadius==='14px');
-rows.forEach(r=>{if(r.textContent.includes('賣完'))return;tap(r,()=>{const sel=r.style.background!=='';
-  r.style.background=sel?'':'#EEF0FB';r.style.border=sel?'1.5px solid #C9CEF3':'2px solid #2A3BD6';
-  const rd=r.lastElementChild;rd.style.background=sel?'':'#2A3BD6';rd.style.border=sel?'2px solid #C9CEF3':'none';
-  rd.innerHTML=sel?'':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:5px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'})});
+// ---- stall
+function openStall(s,from){stall=s;backTo=from;
+  $('#backlabel').textContent=from==='home'?'回地圖':'回去選攤位';
+  $('#stallname').textContent=s.name;$('#stallhall').textContent=s.hall;$('#stallwalk').textContent=`從傘亭走 ${s.walk} 分鐘`;$('#stallupd').textContent='攤商 '+ago(s.upd);
+  const G=$('#goods');G.innerHTML='';
+  Object.entries(s.goods).forEach(([g,st])=>{const ok='fh'.includes(st),b=document.createElement('button');b.type='button';b.className='pick good';b.dataset.g=g;
+    b.setAttribute('role','checkbox');b.setAttribute('aria-checked','false');b.setAttribute('aria-disabled',!ok);
+    b.innerHTML=`${sym(st,24)}<span class="mid nm">${g}</span><span class="st ${st}">${LABEL[st]}</span><span class="radio" aria-hidden="true"></span>`;
+    b.addEventListener('click',()=>ok?b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'):toast(st==='e'?'這樣賣完了':'攤商還沒更新，請到攤位問問看'));G.appendChild(b)});
+  show('stall')}
+tap(up($('#backlabel'),2),()=>show(backTo));
 const slots=all($('#s-stall'),'div').filter(d=>/^(12:00|17:30|19:00)/.test(d.textContent.trim())&&d.children.length===2);
-slots.forEach(s=>tap(s,()=>{slots.forEach(x=>{x.style.background='#fff';x.style.color='#1F2C93';x.style.border='1.5px solid #C9CEF3'});s.style.background='#2A3BD6';s.style.color='#fff';s.style.border='none';
-  const tm=s.firstElementChild.textContent.trim();const[h,m]=tm.split(':').map(Number);const e=new Date(0,0,0,h,m+15);
-  const pill=all($('#s-done'),'span').find(x=>x.textContent.includes('來拿'));pill.textContent=`今天 ${tm} 來拿，留到 ${String(e.getHours()).padStart(2,'0')}:${String(e.getMinutes()).padStart(2,'0')}`}));
-tap(up(find('stall','預訂留貨'),1),()=>{
-  const picked=rows.filter(r=>r.style.background!=='').map(r=>r.querySelector('div:nth-child(2)').textContent.trim());
-  if(!picked.length){toast('先選一樣要留的貨');return}
-  const big=all($('#s-done'),'div').find(d=>d.textContent.trim().startsWith('虱目魚肚')&&d.children.length===0)||all($('#s-done'),'div').find(d=>/　1 份$/.test(d.textContent.trim()));
-  if(big)big.textContent=picked.join('、')+'　各 1 份';show('done')});
-// done
+slots.forEach(s=>tap(s,()=>{slots.forEach(x=>{x.style.background='#fff';x.style.color='#1F2C93';x.style.border='1.5px solid #C9CEF3'});s.style.background='#2A3BD6';s.style.color='#fff';s.style.border='none';slot=s.firstElementChild.textContent.trim()}));
+const pill=all($('#s-done'),'span').find(x=>x.textContent.includes('來拿'));
+function finish(s,goods){stall=s;const[h,m]=slot.split(':').map(Number),e=new Date(0,0,0,h,m+15);
+  pill.textContent=`今天 ${slot} 來拿，留到 ${String(e.getHours()).padStart(2,'0')}:${String(e.getMinutes()).padStart(2,'0')}`;
+  $('#donegoods').textContent=goods.join('、')+(goods.length>1?'　各 1 份':'　1 份');$('#donestall').textContent=`${s.name}｜${s.hall}`;show('done')}
+tap(up(find('stall','預訂留貨'),1),()=>{const g=all($('#goods'),'[aria-checked="true"]').map(b=>b.dataset.g);
+  if(!g.length){toast('先選一樣要留的貨');return}finish(stall,g)});
+// ---- done
+const homeOf=()=>mode==='big'?'big':'home';
 tap(up(find('done','回地圖'),1),()=>show('home'));
-tap(up(find('done','取消預訂'),1),()=>{show('home');toast('已取消，攤商會收到通知')});
-tap(up(find('done','帶我走過去'),1),()=>toast('從傘亭往第一商場，約 2 分鐘'));
-// big
+tap(up(find('done','取消預訂'),1),()=>{show(homeOf());toast('已取消，攤商會收到通知')});
+tap(up(find('done','帶我走過去'),1),()=>toast(`從傘亭往${stall.hall}，約 ${stall.walk} 分鐘`));
+// ---- large type
+let bigQuery='';
+function bigCats(cur){chips($('#bigcats'),CATS,cur,c=>{bigQuery='';const r=byCat(c);mode='big';fillBig(r);$('#bigsaid').textContent='要跟哪一攤買，由你選。';$('#bighead').textContent=`${c}，有 ${r.length} 攤`;bigCats(c)})}
+function bigSay(q){bigQuery=q;const r=byItem(q),m=mode;mode='big';fillBig(r);mode=m;$('#bigsaid').textContent=`你說：「今天的${q}還有嗎？」`;$('#bighead').textContent=`${q}，${r.length} 攤有賣`;bigCats('')}
+bigSay('虱目魚');
 tap(up(find('big','大字'),1),()=>show('home'));
-tap(up(find('big','幫我留一份'),1),()=>show('done'));
-tap(up(find('big','按一下，說說看'),2),()=>toast('原型：語音輸入示意'));
+tap(up(find('big','按一下，說說看'),2),()=>{bigSay('虱目魚');toast('原型：示範說「虱目魚」')});
 // vendor: three-state buttons
 const ST={'還有':['#2A3BD6','#fff'],'剩不多':['#F2C230','#15206B'],'賣完':['#5A6190','#fff']};
 all($('#s-vendor'),'div').filter(d=>/^(還有|剩不多|賣完)$/.test(d.textContent.trim())&&d.children.length===0&&d.style.height==='46px').forEach(b=>tap(b,()=>{
