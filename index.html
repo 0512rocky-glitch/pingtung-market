@@ -49,11 +49,15 @@ button{font-family:var(--sans)}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 #map{margin-top:14px;width:358px;height:232px;border-radius:16px;background:var(--bg);position:relative}
 .hall{position:absolute;width:140px;height:92px;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3;padding:9px 11px;font-size:13px;font-weight:700;line-height:18px;white-space:nowrap}
-.hall span{font-weight:500;color:var(--grey)}
-.hall .cells{display:flex;gap:8px;margin-top:20px}
+.hall>span{display:block;font-weight:500;font-size:12px;color:var(--grey)}
+.hall .cells{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hall.nw{left:12px;top:12px}.hall.sw{left:12px;top:128px}.hall.ne{right:12px;top:12px;text-align:right;background:none;border-style:dashed}
+.hall.se{right:12px;top:128px;text-align:right}.hall.se .cells{justify-content:flex-end;padding-left:12px}
+.hall.mid{left:129px;top:66px;width:100px;height:100px;border-radius:50%;text-align:center;padding:9px 0 0;box-shadow:0 0 0 6px var(--bg);z-index:1}
+.hall.mid.on{padding-top:8px}.hall.mid .cells{position:absolute;left:0;right:0;bottom:11px;margin:0;gap:4px;justify-content:center}
 .hall.on{border:2.5px solid var(--blue);padding:8px 10px}
 .hall.off{color:#6A7097}.hall.off .cells{opacity:.35}
-.dot{position:absolute;left:164px;top:101px;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}
+.dot{position:absolute;z-index:2;left:164px;top:101px;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}
 .dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--blue)}
 #list{height:194px;overflow-y:auto}
 .row{display:flex;align-items:center;gap:14px;width:100%;height:62px;border:0;border-bottom:1px solid #C9CEF3;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer}
@@ -137,7 +141,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 <div style="position:absolute;left:16px;right:16px;top:22px">
   <div style="display:flex;align-items:center;gap:4px;height:36px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M15 5l-7 7 7 7"/></svg><span style="font-size:15px;font-weight:700;color:#2A3BD6"><span id="backlabel">回地圖</span></span></div>
   <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-    <div style="height:26px;padding:0 10px;border-radius:13px;background:#EEF0FB;display:flex;align-items:center;font-size:13px;font-weight:700;color:#2A3BD6;white-space:nowrap" id="stallhall">第一商場</div>
+    <div style="height:26px;padding:0 10px;border-radius:13px;background:#EEF0FB;display:flex;align-items:center;font-size:13px;font-weight:700;color:#2A3BD6;white-space:nowrap" id="stallhall">第二商場</div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallwalk">從傘亭走 2 分鐘</span></div>
   <div style="font-size:34px;font-weight:900;color:#2A3BD6;line-height:46px;margin-top:8px;white-space:nowrap" id="stallname">虱目魚攤</div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallupd">攤商 8 分鐘前更新</span></div>
@@ -159,7 +163,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
     <div style="font:700 104px/112px Space Grotesk;color:#2A3BD6;letter-spacing:-2px;margin-top:6px">A27</div>
     <div style="width:84%;height:1.5px;background:#C9CEF3;margin:12px 0 14px"></div>
     <div style="font-size:18px;font-weight:700;color:#1F2C93;line-height:26px;white-space:nowrap" id="donegoods">虱目魚肚　1 份</div>
-    <div style="font-size:14px;color:#5A6190;line-height:22px;white-space:nowrap" id="donestall">虱目魚攤｜第一商場</div>
+    <div style="font-size:14px;color:#5A6190;line-height:22px;white-space:nowrap" id="donestall">虱目魚攤｜第二商場</div>
     <div style="display:flex;align-items:center;gap:6px;margin-top:10px;height:34px;padding:0 14px;border-radius:17px;background:#EEF0FB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:14px;font-weight:700;color:#2A3BD6;white-space:nowrap">今天 17:30 來拿，留到 17:45</span></div>
   </div>
   <div style="font-size:13px;color:#5A6190;line-height:20px;margin-top:14px;white-space:nowrap">超過時間沒來拿，會自動取消並通知攤商</div>
@@ -216,7 +220,9 @@ function toast(msg){all(document,'.toast').forEach(t=>t.remove());const t=docume
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ---- sample data (示意資料). State: f 還有, h 剩不多, e 賣完, u 未確認
-const LABEL={f:'還有',h:'剩不多',e:'賣完',u:'未確認'}, HALL={魚肉:'第一商場',蔬果:'第二商場',小吃:'第三商場',乾貨:'第四商場'}, CATS=Object.keys(HALL);
+const LABEL={f:'還有',h:'剩不多',e:'賣完',u:'未確認'}, HALL={魚肉:'第二商場',蔬果:'第二商場',小吃:'第四商場',乾貨:'第二商場'}, CATS=Object.keys(HALL);
+// real layout: 四商 is the ring in the roundabout, the umbrella stands in its centre; the north-east block is parking
+const PLACES=[['第三商場','咖啡、服裝','nw'],['停車場','','ne'],['第一商場','布、衣服','sw'],['第二商場','魚肉、蔬果、乾貨','se'],['第四商場','','mid']];
 const STALLS=[
  ['虱目魚攤','魚肉',2,8,{虱目魚肚:'f',虱目魚皮:'h',虱目魚丸:'f',虱目魚頭:'e'}],
  ['鮮魚攤','魚肉',2,15,{虱目魚:'h',吳郭魚:'f',透抽:'h',蝦仁:'e'}],
@@ -267,7 +273,8 @@ $('#pickback').addEventListener('click',()=>show('home'));
 function chips(box,names,cur,fn){box.innerHTML='';names.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.addEventListener('click',()=>fn(n));box.appendChild(b)})}
 function home(cat){
   chips($('#chips'),['全部',...CATS],cat,home);
-  $('#map').innerHTML=CATS.map((c,i)=>`<div class="hall ${cat==='全部'||cat===c?'on':'off'}" style="left:${i%2?206:12}px;top:${i>1?128:12}px">${HALL[c]}<span>　${c}</span><div class="cells">${STALLS.filter(s=>s.cat===c).map(s=>sym(best(Object.values(s.goods)),24)).join('')}</div></div>`).join('')+'<div class="dot"></div>';
+  $('#map').innerHTML=PLACES.map(([h,sells,pos])=>{const here=STALLS.filter(x=>x.hall===h&&(cat==='全部'||x.cat===cat)),n=here.length>4||pos==='mid'?14:20;
+    return `<div class="hall ${pos} ${pos!=='ne'&&(cat==='全部'||here.length)?'on':'off'}">${pos==='mid'?'四商':h}${sells?`<span>${sells}</span>`:''}${here.length?`<div class="cells">${here.map(x=>sym(best(Object.values(x.goods)),n)).join('')}</div>`:''}</div>`}).join('')+'<div class="dot"></div>';
   const r=byCat(cat);$('#listhead').textContent=`${cat==='全部'?'全部攤位':cat}｜${r.length} 攤，離你最近排前面`;
   const L=$('#list');L.innerHTML='';L.scrollTop=0;
   r.forEach(({s,st})=>{const b=document.createElement('button');b.type='button';b.className='row';
