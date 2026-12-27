@@ -52,7 +52,7 @@ button{font-family:var(--sans)}
 .hall{position:absolute;width:150px;height:98px;border-radius:12px;background:var(--c);color:var(--on);padding:8px 9px;font-size:13px;font-weight:700;line-height:18px;white-space:nowrap}
 .hall>span{display:block;font-weight:500;font-size:12px;margin-top:2px}
 .hall .cells{display:flex;flex-wrap:wrap}
-.hall.nw{left:10px;top:10px}.hall.sw{left:10px;top:124px}.hall.ne{right:10px;top:10px;color:var(--grey);background:none;border:1.5px dashed #A9B0DC}.hall.se{right:10px;top:124px}
+.hall.nw{left:10px;top:10px}.hall.sw{left:10px;top:124px}.hall.se{right:10px;top:124px}
 .hall.se .cells{left:auto;right:8px;max-width:90px}.hall.se .top,.hall.se>span{padding-left:34px;white-space:nowrap}.hall.se .art{right:auto;left:36px;bottom:5px}
 .hall.off{background:var(--p);color:var(--ink)}.hall.nw .art{right:auto;left:10px}.hall .seal{border:0;box-shadow:none;background:var(--on);color:var(--c)}.hall.off .seal{background:var(--c);color:var(--on)}
 .ring{position:absolute;left:114px;top:51px;z-index:1;display:block}.ring .q{fill:#F8E45C}.ring.off .q{fill:#F7EFB4}
@@ -101,7 +101,7 @@ button{font-family:var(--sans)}
 #chips .chip,#bigcats .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 #chips .chip{height:66px;border-radius:14px;line-height:20px}
 #chips .chip[aria-pressed="true"],#bigcats .chip[aria-pressed="true"]{background:var(--bg);color:var(--blue);border:2.5px solid var(--blue)}
-.hall .top{display:flex;align-items:center;gap:6px}.hall.ne .top{justify-content:flex-end}
+.hall .top{display:flex;align-items:center;gap:6px}
 .hall .art{position:absolute;right:8px;bottom:6px}.hall.se .art{right:8px;bottom:6px}
 .hall .cells{background:#fff;border-radius:7px;padding:4px 5px;gap:4px;margin:0;position:absolute;left:8px;bottom:8px;max-width:76px}
 #stallhall{display:flex}
@@ -238,8 +238,8 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 // ---- sample data (示意資料). State: f 還有, h 剩不多, e 賣完, u 未確認
 const LABEL={f:'還有',h:'剩不多',e:'賣完',u:'未確認'}, HALL={魚肉:'第二商場',蔬果:'第二商場',小吃:'第四商場',乾貨:'第二商場'}, CATS=Object.keys(HALL);
-// real layout: 四商 is the ring in the roundabout, the umbrella stands in its centre; the north-east block is parking
-const PLACES=[['第三商場','咖啡、服裝','nw'],['停車場','','ne'],['第一商場','布、衣服','sw'],['第二商場','魚肉、蔬果、乾貨','se'],['第四商場','','mid']];
+// real layout: 四商 is the ring in the roundabout, the umbrella stands in its centre; the north-east block has no mall, so it stays blank
+const PLACES=[['第三商場','咖啡、服裝','nw'],['第一商場','布、衣服','sw'],['第二商場','魚肉、蔬果、乾貨','se'],['第四商場','','mid']];
 const STALLS=[
  ['虱目魚攤','魚肉',2,8,{虱目魚肚:'f',虱目魚皮:'h',虱目魚丸:'f',虱目魚頭:'e'},'fish'],
  ['鮮魚攤','魚肉',2,15,{虱目魚:'h',吳郭魚:'f',透抽:'h',蝦仁:'e'},'squid'],
@@ -321,7 +321,6 @@ function home(cat){
   const cells=h=>STALLS.filter(x=>x.hall===h&&(cat==='全部'||x.cat===cat));
   const sq=(a,n)=>a.map(x=>sym(best(Object.values(x.goods)),n)).join('');
   $('#map').innerHTML=PLACES.map(([h,sells,pos])=>{const here=cells(h),off=cat!=='全部'&&!here.length?'off':'';
-    if(pos==='ne')return `<div class="hall ne"><div class="top">${h}</div></div>`;
     if(pos==='mid')return `${ring(off)}<div class="midn">四商</div>${here.length?`<div class="cells c4">${sq(here,14)}</div>`:''}`;
     return `<div class="hall ${pos} ${off}" style="${mc(h)}"><div class="top">${seal(h,22)}${h}</div><span>${sells}</span>${here.length?`<div class="cells">${sq(here,here.length>4?12:16)}</div>`:''}${here.length?'':art(MALL[h][3],38)}</div>`}).join('')+'<div class="dot"></div>';
   const r=byCat(cat);$('#listhead').textContent=`${cat==='全部'?'全部攤位':cat}｜${r.length} 攤，離你最近排前面`;
