@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>風光傘亭導覽網頁</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%A3%B9%E8%B2%B3%E5%8F%83%E8%82%86&display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -48,22 +49,22 @@ button{font-family:var(--sans)}
 .chip{height:38px;padding:0 15px;border-radius:19px;font:700 15px var(--sans);white-space:nowrap;border:1.5px solid #C9CEF3;background:#fff;color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 #map{margin-top:14px;width:358px;height:232px;border-radius:16px;background:var(--bg);position:relative}
-.hall{position:absolute;width:140px;height:92px;border-radius:10px;background:#fff;border:1.5px solid #C9CEF3;padding:9px 11px;font-size:13px;font-weight:700;line-height:18px;white-space:nowrap}
-.hall>span{display:block;font-weight:500;font-size:12px;color:var(--grey)}
-.hall .cells{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hall.nw{left:12px;top:12px}.hall.sw{left:12px;top:128px}.hall.ne{right:12px;top:12px;text-align:right;background:none;border-style:dashed}
-.hall.se{right:12px;top:128px;text-align:right}.hall.se .cells{justify-content:flex-end;padding-left:12px}
-.hall.mid{left:129px;top:66px;width:100px;height:100px;border-radius:50%;text-align:center;padding:9px 0 0;box-shadow:0 0 0 6px var(--bg);z-index:1}
-.hall.mid.on{padding-top:8px}.hall.mid .cells{position:absolute;left:0;right:0;bottom:11px;margin:0;gap:4px;justify-content:center}
-.hall.on{border:2.5px solid var(--blue);padding:8px 10px}
-.hall.off{color:#6A7097}.hall.off .cells{opacity:.35}
+.hall{position:absolute;width:150px;height:98px;border-radius:12px;background:var(--c);color:var(--on);padding:8px 9px;font-size:13px;font-weight:700;line-height:18px;white-space:nowrap}
+.hall>span{display:block;font-weight:500;font-size:12px;margin-top:2px}
+.hall .cells{display:flex;flex-wrap:wrap}
+.hall.nw{left:10px;top:10px}.hall.sw{left:10px;top:124px}.hall.se{right:10px;top:124px}
+.hall.se .cells{left:auto;right:8px;max-width:90px}.hall.se .top,.hall.se>span{padding-left:34px;white-space:nowrap}.hall.se .art{right:auto;left:36px;bottom:5px}
+.hall.off{background:var(--p);color:var(--ink)}.hall.nw .art{right:auto;left:10px}.hall .seal{border:0;box-shadow:none;background:var(--on);color:var(--c)}.hall.off .seal{background:var(--c);color:var(--on)}
+.ring{position:absolute;left:114px;top:51px;z-index:1;display:block}.ring .q{fill:#F8E45C}.ring.off .q{fill:#F7EFB4}
+.midn{position:absolute;z-index:2;left:129px;width:100px;top:66px;text-align:center;font-size:12px;font-weight:700;line-height:16px;color:var(--ink)}
+#map .cells.c4{position:absolute;z-index:2;display:flex;gap:4px;left:147px;width:64px;justify-content:center;bottom:64px}
 .dot{position:absolute;z-index:2;left:164px;top:101px;width:30px;height:30px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}
 .dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--blue)}
-#list{height:194px;overflow-y:auto}
+#list{height:192px;overflow-y:auto}
 .row{display:flex;align-items:center;gap:14px;width:100%;height:62px;border:0;border-bottom:1px solid #C9CEF3;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer}
 .mid{flex:1;min-width:0}
 .nm{display:block;font-size:17px;font-weight:700;line-height:24px;white-space:nowrap}
-.sb{display:block;font-size:13px;color:var(--grey);line-height:18px;white-space:nowrap}
+.sb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--grey);line-height:20px;white-space:nowrap}
 .st{font-size:15px;font-weight:700;white-space:nowrap}
 .sym{flex:none;border-radius:4px;background:#fff;border:2px solid #1F2C93;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--disp);color:var(--grey)}
 .sym.f{background:var(--blue);border-color:var(--blue)}
@@ -91,6 +92,21 @@ button{font-family:var(--sans)}
 .bigcard .go{height:54px;font-size:21px;margin-top:4px}
 #bigcats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 #bigcats .chip{height:58px;border-radius:16px;font-size:22px;font-weight:900;padding:0;border-width:2px}
+/* mall colours and seal numbers follow the county guide map; every drawing is redrawn here (see ART) */
+.art{display:block;flex:none}
+.tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px 0 3px;border-radius:10px;background:var(--c);color:var(--on);font-size:12px;font-weight:700;line-height:20px}
+.seal{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid currentColor;box-shadow:inset 0 0 0 2px var(--c),inset 0 0 0 3px currentColor;font-family:'Noto Serif TC',serif;font-weight:900;line-height:1}
+.tag .seal{border:0;box-shadow:none;background:var(--on);color:var(--c)}
+#chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#chips .chip,#bigcats .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+#chips .chip{height:66px;border-radius:14px;line-height:20px}
+#chips .chip[aria-pressed="true"],#bigcats .chip[aria-pressed="true"]{background:var(--bg);color:var(--blue);border:2.5px solid var(--blue)}
+.hall .top{display:flex;align-items:center;gap:6px}
+.hall .art{position:absolute;right:8px;bottom:6px}.hall.se .art{right:8px;bottom:6px}
+.hall .cells{background:#fff;border-radius:7px;padding:4px 5px;gap:4px;margin:0;position:absolute;left:8px;bottom:8px;max-width:76px}
+#stallhall{display:flex}
+#bigcats .chip{height:78px;line-height:28px}
+#biglist .pick{gap:8px}
 button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 </style>
 </head><body>
@@ -104,7 +120,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
       <button type="button" id="t-big" aria-pressed="false">大字模式</button>
       <button type="button" id="t-vendor" aria-pressed="false">攤商更新</button>
     </div>
-    <p class="small">介面原型，存量與攤位為示意資料，2026 新一代產學合作提案。</p>
+    <p class="small">介面原型，存量與攤位為示意資料，2026 新一代產學合作提案。商場代表色與壹貳參肆編號參考縣府提供的「屏東市中央市場藝術介入空間行動計畫」導覽圖，插圖皆自行重畫。</p>
   </div>
   <div>
     <div class="mtabs" role="group" aria-label="切換角色">
@@ -119,12 +135,11 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
     <div style="height:36px;padding:0 14px;border-radius:18px;border:1.5px solid #2A3BD6;box-sizing:border-box;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M4 7V5h11v2M9.5 5v14M7 19h5M14 12v-1.5h7V12M17.5 10.5V19M16 19h3"/></svg><span style="font-size:14px;font-weight:700;color:#2A3BD6">大字</span></div>
   </div>
   <div style="font-size:31px;font-weight:900;color:#2A3BD6;line-height:42px;margin-top:8px;white-space:nowrap">今天，誰還有貨？</div>
-  <div style="margin-top:2px"><svg width="200" height="16" viewBox="0 0 300 16" preserveAspectRatio="none" style="display:block"><path d="M3 10 C 45 3, 90 14, 135 8 S 215 3, 255 9 S 290 11, 297 6" fill="none" stroke="#F2C230" stroke-width="4.5" stroke-linecap="round"/></svg></div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:16px;height:52px;border:2px solid #2A3BD6;border-radius:16px;box-sizing:border-box;padding:0 6px 0 14px">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜尋想買的東西" placeholder="搜尋：虱目魚、青菜、鴨肉飯">
     <div id="mic" aria-label="用說的找" style="width:40px;height:40px;border-radius:12px;background:#2A3BD6;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
   </div>
-  <div id="chips" style="display:flex;gap:8px;margin-top:12px"></div>
+  <div id="chips" style="margin-top:12px"></div>
   <div id="map"></div>
   <div style="margin-top:10px"><div style="display:flex;gap:12px;align-items:center"><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;background:#2A3BD6;flex:none"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">還有</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px solid #1F2C93;box-sizing:border-box;position:relative;overflow:hidden;flex:none;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#F2C230"></div></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">剩不多</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px solid #8A90AE;box-sizing:border-box;background:#fff;flex:none"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">賣完</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:3px;border:2px dashed #8A90AE;box-sizing:border-box;background:#fff;flex:none;display:flex;align-items:center;justify-content:center"><span style="font:700 7px/1 'Space Grotesk';color:#8A90AE">?</span></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">未確認</span></div><div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:50%;background:#F2C230;border:2px solid #2A3BD6;box-sizing:border-box"></div><span style="font-size:13px;color:#1F2C93;white-space:nowrap">你在傘下</span></div></div></div>
   <div id="listhead" style="font-size:14px;font-weight:700;color:#5A6190;margin-top:16px;line-height:20px"></div>
@@ -141,8 +156,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 <div style="position:absolute;left:16px;right:16px;top:22px">
   <div style="display:flex;align-items:center;gap:4px;height:36px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M15 5l-7 7 7 7"/></svg><span style="font-size:15px;font-weight:700;color:#2A3BD6"><span id="backlabel">回地圖</span></span></div>
   <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-    <div style="height:26px;padding:0 10px;border-radius:13px;background:#EEF0FB;display:flex;align-items:center;font-size:13px;font-weight:700;color:#2A3BD6;white-space:nowrap" id="stallhall">第二商場</div>
+    <div id="stallhall"></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallwalk">從傘亭走 2 分鐘</span></div>
+  <div id="stallart" style="position:absolute;right:4px;top:26px"></div>
   <div style="font-size:34px;font-weight:900;color:#2A3BD6;line-height:46px;margin-top:8px;white-space:nowrap" id="stallname">虱目魚攤</div>
   <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span style="font-size:13px;color:#5A6190;white-space:nowrap" id="stallupd">攤商 8 分鐘前更新</span></div>
   <div style="font-size:16px;font-weight:700;color:#1F2C93;margin:20px 0 10px;line-height:22px">選你要留的貨</div>
@@ -158,7 +174,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
   <div style="width:72px;height:72px;border-radius:36px;background:#F2C230;display:flex;align-items:center;justify-content:center;margin-top:28px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2A3BD6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <div style="font-size:32px;font-weight:900;color:#2A3BD6;line-height:44px;margin-top:14px">留好了！</div>
   <div style="font-size:15px;color:#5A6190;line-height:22px;margin-top:2px">到攤位跟老闆說這個號碼</div>
-  <div style="width:100%;border:2.5px solid #2A3BD6;border-radius:22px;box-sizing:border-box;margin-top:22px;padding:18px 0 22px;display:flex;flex-direction:column;align-items:center">
+  <div style="position:relative;width:100%;border:2.5px solid #2A3BD6;border-radius:22px;box-sizing:border-box;margin-top:22px;padding:18px 0 22px;display:flex;flex-direction:column;align-items:center">
+    <div id="doneseal" style="position:absolute;right:14px;top:14px;transform:rotate(-10deg)"></div><div id="doneart" style="position:absolute;left:14px;top:12px"></div>
     <div style="font-size:14px;font-weight:700;color:#5A6190;line-height:20px">取貨號碼</div>
     <div style="font:700 104px/112px Space Grotesk;color:#2A3BD6;letter-spacing:-2px;margin-top:6px">A27</div>
     <div style="width:84%;height:1.5px;background:#C9CEF3;margin:12px 0 14px"></div>
@@ -221,22 +238,47 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 // ---- sample data (示意資料). State: f 還有, h 剩不多, e 賣完, u 未確認
 const LABEL={f:'還有',h:'剩不多',e:'賣完',u:'未確認'}, HALL={魚肉:'第二商場',蔬果:'第二商場',小吃:'第四商場',乾貨:'第二商場'}, CATS=Object.keys(HALL);
-// real layout: 四商 is the ring in the roundabout, the umbrella stands in its centre; the north-east block is parking
-const PLACES=[['第三商場','咖啡、服裝','nw'],['停車場','','ne'],['第一商場','布、衣服','sw'],['第二商場','魚肉、蔬果、乾貨','se'],['第四商場','','mid']];
+// real layout: 四商 is the ring in the roundabout, the umbrella stands in its centre; the north-east block has no mall, so it stays blank
+const PLACES=[['第三商場','咖啡、服裝','nw'],['第一商場','布、衣服','sw'],['第二商場','魚肉、蔬果、乾貨','se'],['第四商場','','mid']];
 const STALLS=[
- ['虱目魚攤','魚肉',2,8,{虱目魚肚:'f',虱目魚皮:'h',虱目魚丸:'f',虱目魚頭:'e'}],
- ['鮮魚攤','魚肉',2,15,{虱目魚:'h',吳郭魚:'f',透抽:'h',蝦仁:'e'}],
- ['黑豬肉攤','魚肉',3,20,{五花肉:'f',豬絞肉:'f',排骨:'h',豬腳:'e'}],
- ['阿興魚攤','魚肉',4,5,{虱目魚:'e',白帶魚:'e',魚漿:'e'}],
- ['小農青菜攤','蔬果',2,12,{青菜:'f',地瓜葉:'f',絲瓜:'h',香菜:'e'}],
- ['阿春菜攤','蔬果',3,6,{青菜:'h',高麗菜:'h',蔥:'e'}],
- ['水果攤','蔬果',4,18,{香蕉:'f',蓮霧:'h',芭樂:'f'}],
- ['鴨肉飯攤','小吃',2,10,{鴨肉飯:'h',鴨肉湯:'h',燙青菜:'e'}],
- ['肉圓攤','小吃',3,7,{肉圓:'f',四神湯:'f'}],
- ['綠豆湯攤','小吃',3,130,{綠豆湯:'u',粉圓:'u'}],
- ['南北貨行','乾貨',3,25,{香菇:'f',蝦米:'f',紅豆:'h'}],
- ['米糧行','乾貨',4,30,{白米:'f',紅豆:'f',麵線:'f'}],
-].map(([name,cat,walk,upd,goods])=>({name,cat,walk,upd,goods,hall:HALL[cat]}));
+ ['虱目魚攤','魚肉',2,8,{虱目魚肚:'f',虱目魚皮:'h',虱目魚丸:'f',虱目魚頭:'e'},'fish'],
+ ['鮮魚攤','魚肉',2,15,{虱目魚:'h',吳郭魚:'f',透抽:'h',蝦仁:'e'},'squid'],
+ ['黑豬肉攤','魚肉',3,20,{五花肉:'f',豬絞肉:'f',排骨:'h',豬腳:'e'},'pig'],
+ ['阿興魚攤','魚肉',4,5,{虱目魚:'e',白帶魚:'e',魚漿:'e'},'snapper'],
+ ['小農青菜攤','蔬果',2,12,{青菜:'f',地瓜葉:'f',絲瓜:'h',香菜:'e'},'cabbage'],
+ ['阿春菜攤','蔬果',3,6,{青菜:'h',高麗菜:'h',蔥:'e'},'scallion'],
+ ['水果攤','蔬果',4,18,{香蕉:'f',蓮霧:'h',芭樂:'f'},'banana'],
+ ['鴨肉飯攤','小吃',2,10,{鴨肉飯:'h',鴨肉湯:'h',燙青菜:'e'},'rice'],
+ ['肉圓攤','小吃',3,7,{肉圓:'f',四神湯:'f'},'bawan'],
+ ['綠豆湯攤','小吃',3,130,{綠豆湯:'u',粉圓:'u'},'soup'],
+ ['南北貨行','乾貨',3,25,{香菇:'f',蝦米:'f',紅豆:'h'},'mushroom'],
+ ['米糧行','乾貨',4,30,{白米:'f',紅豆:'f',麵線:'f'},'beans'],
+].map(([name,cat,walk,upd,goods,pic])=>({name,cat,walk,upd,goods,pic,hall:HALL[cat]}));
+// 插圖：自己重畫的向量圖，題材參考縣府導覽圖（魷魚、魚、豬、菜、線軸、咖啡、雞蛋糕…），沒有用到原圖
+const ART={
+ fish:'<path d="M4 25C10 14 24 12 34 21L43 14C42 21 42 28 44 35L34 28C24 37 10 36 4 25Z" fill="#A9BCCB"/><path d="M6 27C14 32 26 32 33 27C24 36 11 35 6 27Z" fill="#E9EFF3" stroke="none"/><path d="M18 15C21 10 26 10 29 17M14 18C17 22 17 28 14 32M22 22C23 24 23 26 22 28M27 22C28 24 28 26 27 27"/><circle cx="10" cy="23" r="1.6" fill="#23283F" stroke="none"/>',
+ snapper:'<path d="M5 26C9 14 25 10 35 22L44 15C42 21 42 30 44 36L35 29C26 40 9 38 5 26Z" fill="#E57A5C"/><path d="M13 16C18 7 28 8 31 18" fill="#C9553A"/><path d="M16 18C19 22 19 30 16 34M23 21l3 3-3 3M29 22l2 2-2 2"/><circle cx="11" cy="24" r="2.8" fill="#fff"/><circle cx="11" cy="24" r="1" fill="#23283F" stroke="none"/>',
+ squid:'<path d="M17 30C13 33 14 39 9 42M20 32C18 37 20 40 17 45M24 33C24 38 26 40 24 45M28 32C29 37 32 38 32 44M31 30C34 33 35 37 40 39" stroke-width="5.6"/><path d="M17 30C13 33 14 39 9 42M20 32C18 37 20 40 17 45M24 33C24 38 26 40 24 45M28 32C29 37 32 38 32 44M31 30C34 33 35 37 40 39" stroke="#7BA3CC" stroke-width="2.6"/><path d="M24 3C32 8 35 18 33 31C28 35 20 35 15 31C13 18 16 8 24 3Z" fill="#7BA3CC"/><path d="M16 12L9 19L15 21M32 12L39 19L33 21" fill="#5E88B5"/><circle cx="20" cy="25" r="3.2" fill="#fff"/><circle cx="29" cy="25" r="3.2" fill="#fff"/><circle cx="20.6" cy="25.6" r="1.2" fill="#23283F" stroke="none"/><circle cx="28.4" cy="25.6" r="1.2" fill="#23283F" stroke="none"/>',
+ pig:'<path d="M9 9C15 8 18 11 19 14M39 9C33 8 30 11 29 14" fill="#E596A0"/><path d="M9 9C8 15 10 19 13 20L19 13ZM39 9C40 15 38 19 35 20L29 13Z" fill="#E596A0"/><path d="M24 12C35 12 41 19 41 27C41 36 34 41 24 41C14 41 7 36 7 27C7 19 13 12 24 12Z" fill="#F6BFC3"/><ellipse cx="24" cy="30" rx="8" ry="5.6" fill="#E596A0"/><path d="M21 29v2.4M27 29v2.4"/><circle cx="15" cy="23" r="1.7" fill="#23283F" stroke="none"/><circle cx="33" cy="23" r="1.7" fill="#23283F" stroke="none"/>',
+ cabbage:'<circle cx="24" cy="25" r="18" fill="#8DBB5A"/><path d="M8 18C14 10 22 14 24 42C14 41 6 33 8 18Z" fill="#A9CF76"/><path d="M40 17C33 9 25 15 24 42C35 42 43 32 40 17Z" fill="#C3DF97"/><path d="M24 42C23 30 20 22 14 17M20 28L13 27M23 34L14 35M24 42C26 30 30 22 35 17M28 28L36 27M26 34L35 35" stroke-width="1.6"/>',
+ scallion:'<path d="M19 33C17 22 12 14 7 5C15 10 20 18 22 30M23 32C22 20 23 12 26 3C29 13 28 22 26 32M28 32C29 21 34 13 42 7C38 17 34 24 31 33" fill="#5FA050"/><path d="M18 31H32L30 40C28 43 22 43 20 40Z" fill="#fff"/><path d="M21 42l-2 4M25 43v4M29 42l2 4" stroke-width="1.6"/><path d="M17.500 31.500H32.500" stroke="#D6503A" stroke-width="3.4"/>',
+ banana:'<path d="M20 7C18 21 25 31 42 32C41 37 35 41 28 40C14 39 8 25 15 7Z" fill="#F2C230"/><path d="M15 7C5 15 4 30 14 41C17 43 21 42 21 39C14 31 14 18 20 7Z" fill="#F8DB6C"/><path d="M14 8L15 3H20L20.500 8Z" fill="#7A5A2E"/>',
+ rice:'<path d="M10 24C12 14 36 14 38 24" fill="#fff"/><path d="M15 21C18 15 25 14 28 18C31 16 35 18 36 23H14Z" fill="#B5673A"/><path d="M20 17l3 5M26 17l3 5" stroke-width="1.6"/><path d="M5 24H43C42 34 36 41 30 41H18C12 41 6 34 5 24Z" fill="#D9483B"/><path d="M9 30C15 33 33 33 39 30" stroke="#fff"/>',
+ bawan:'<ellipse cx="24" cy="32" rx="20" ry="9" fill="#fff"/><path d="M10 29C10 16 38 16 38 29C38 35 10 35 10 29Z" fill="#E9D3B0"/><path d="M13 25C16 17 32 17 35 25C33 30 30 25 27 28C24 31 21 25 18 28C15 30 14 28 13 25Z" fill="#D6603A"/><path d="M20 21l2-2M27 22l2-1" stroke="#5FA050" stroke-width="2.6"/>',
+ soup:'<path d="M12 15H36L33 41C33 43 15 43 15 41Z" fill="#fff"/><path d="M13.500 24H34.500L33 41C33 43 15 43 15 41Z" fill="#9DB46A" stroke-width="1.6"/><path d="M10 11H38V16H10Z" fill="#F2C230"/><path d="M26 11L30 2" stroke-width="3.4"/><path d="M19 33h.1M24 37h.1M29 33h.1M22 29h.1M28 38h.1" stroke="#56702F" stroke-width="3.6"/>',
+ mushroom:'<path d="M18 26H30L31 39C31 43 17 43 17 39Z" fill="#F0E3CC"/><path d="M4 26C5 13 14 7 24 7C34 7 43 13 44 26C36 30 12 30 4 26Z" fill="#8A5A3C"/><path d="M14 17l4 3M18 14l-2 6M27 13l5 4M32 12l-5 6M36 21l3 1" stroke="#F0E3CC"/>',
+ beans:'<path d="M13 13C6 22 5 42 11 43H37C43 42 42 22 35 13Z" fill="#D8BE94"/><path d="M12 13C12 8 36 8 36 13C36 18 12 18 12 13Z" fill="#B54A3A"/><path d="M18 12h.1M23 14h.1M28 12h.1M32 13.500h.1" stroke="#F3C9B9" stroke-width="2.600"/><path d="M14 26H34V36H14Z" fill="#fff"/><path d="M18 31H30"/>',
+ spool:'<path d="M6 11H22V33H6Z" fill="#E889AE"/><path d="M6 17H22M6 22H22M6 27H22" stroke-width="1.5"/><path d="M4 7H24V12H4ZM4 32H24V37H4Z" fill="#F6EBD6"/><path d="M27 19H42V38H27Z" fill="#2F9E93"/><path d="M27 24H42M27 28.500H42M27 33H42" stroke-width="1.5"/><path d="M25 15H44V20H25ZM25 37H44V42H25Z" fill="#F6EBD6"/>',
+ coffee:'<ellipse cx="22" cy="40" rx="19" ry="4.500" fill="#fff"/><path d="M35 20C45 18 45 32 33 32" stroke-width="5.500"/><path d="M35 20C45 18 45 32 33 32" stroke="#fff" stroke-width="2"/><path d="M6 18H37C37 31 32 39 22 39C11 39 6 31 6 18Z" fill="#fff"/><ellipse cx="21.500" cy="18" rx="15.500" ry="5" fill="#6B4327"/><path d="M16 9C14 6 18 5 16 2M25 9C23 6 27 5 25 2" stroke-width="1.8"/>',
+ eggcake:'<g transform="translate(24 24) rotate(-24) scale(.86) translate(-24 -24)"><path d="M5 10H41C45 10 45 18 41 18H5C1 18 1 10 5 10Z" fill="#F0BE6A"/><path d="M7 20H43C47 20 47 28 43 28H7C3 28 3 20 7 20Z" fill="#E5A64B"/><path d="M5 30H41C45 30 45 38 41 38H5C1 38 1 30 5 30Z" fill="#F0BE6A"/><path d="M12 10v8M20 10v8M28 10v8M35 10v8M14 20v8M22 20v8M30 20v8M37 20v8M12 30v8M20 30v8M28 30v8M35 30v8" stroke-width="1.5"/></g>',
+};
+const art=(k,n)=>`<svg class="art" width="${n}" height="${n}" viewBox="0 0 48 48" fill="none" stroke="#23283F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k]}</svg>`;
+const CATPIC={魚肉:'squid',蔬果:'cabbage',小吃:'eggcake',乾貨:'beans'};
+const MALL={第一商場:['壹','#14766D','#fff','spool'],第二商場:['貳','#B3287F','#fff','fish'],第三商場:['參','#3A4643','#fff','coffee'],第四商場:['肆','#F8E45C','#23283F','eggcake']};
+const mc=h=>`--c:${MALL[h][1]};--on:${MALL[h][2]};--p:${MALL[h][1]}24`;
+// ink: a seal stamped on white paper, otherwise white on the mall colour
+const seal=(h,n,ink)=>`<span class="seal" aria-hidden="true" style="width:${n}px;height:${n}px;font-size:${Math.round(n*.56)}px;${ink?`--c:#fff;color:${h==='第四商場'?'#8A6100':MALL[h][1]}`:''}">${MALL[h][0]}</span>`;
+const tag=h=>`<span class="tag" style="${mc(h)}">${seal(h,15)}${h}</span>`;
 const best=ss=>['f','h','u','e'].find(x=>ss.includes(x));
 const ago=m=>m<60?`${m} 分鐘前更新`:`${Math.floor(m/60)} 小時沒更新`;
 // nearest first; stalls at the same distance take turns being first, one step per day
@@ -254,7 +296,7 @@ function chooser(list,go,onGo){let items=[],sel=null;
   return data=>{items=data;sel=null;list.innerHTML='';list.scrollTop=0;
     items.forEach(({s,st})=>{const ok='fh'.includes(st),b=document.createElement('button');b.type='button';b.className='pick';
       b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.setAttribute('aria-disabled',!ok);
-      b.innerHTML=`${sym(st,26)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${s.hall}｜走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}${mode==='big'?'':`<small>${ago(s.upd)}</small>`}</span><span class="radio" aria-hidden="true"></span>`;
+      b.innerHTML=`${art(s.pic,mode==='big'?34:42)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${tag(s.hall)}走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}${mode==='big'?'':`<small>${ago(s.upd)}</small>`}</span><span class="radio" aria-hidden="true"></span>`;
       b.addEventListener('click',()=>{if(!ok){toast(st==='e'?`${s.name}賣完了，要不要換一攤由你決定`:`${s.name}還沒更新，請到攤位問問看`);return}
         sel=s;all(list,'.pick').forEach(x=>x.setAttribute('aria-checked',x===b));btn()});
       list.appendChild(b)});btn()}}
@@ -270,22 +312,29 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.pre
 tap($('#mic'),()=>{$('#q').value='虱目魚';search('虱目魚');toast('原型：示範說「虱目魚」')});
 $('#pickback').addEventListener('click',()=>show('home'));
 // ---- home
-function chips(box,names,cur,fn){box.innerHTML='';names.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',n===cur);b.addEventListener('click',()=>fn(n));box.appendChild(b)})}
+const ALLPIC='<svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" stroke="#23283F" stroke-width="2"><rect x="7" y="7" width="15" height="15" rx="3" fill="#3A4643"/><rect x="7" y="26" width="15" height="15" rx="3" fill="#14766D"/><rect x="26" y="26" width="15" height="15" rx="3" fill="#B3287F"/><circle cx="24" cy="24" r="8" fill="#F8E45C"/></svg>';
+function chips(box,names,cur,fn){box.innerHTML='';names.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=(CATPIC[n]?art(CATPIC[n],30):ALLPIC)+`<span>${n}</span>`;b.setAttribute('aria-pressed',n===cur);b.addEventListener('click',()=>fn(n));box.appendChild(b)})}
+// 四商 drawn as on the guide map: a yellow ring cut by the two streets
+const ring=off=>`<svg class="ring ${off}" width="130" height="130" viewBox="-65 -65 130 130" aria-hidden="true"><circle r="65" fill="#EEF0FB"/><circle r="57" class="q"/><path d="M-60 0H60M0 -60V60" stroke="#EEF0FB" stroke-width="7"/><circle r="22" fill="#EEF0FB"/></svg>`;
 function home(cat){
   chips($('#chips'),['全部',...CATS],cat,home);
-  $('#map').innerHTML=PLACES.map(([h,sells,pos])=>{const here=STALLS.filter(x=>x.hall===h&&(cat==='全部'||x.cat===cat)),n=here.length>4||pos==='mid'?14:20;
-    return `<div class="hall ${pos} ${pos!=='ne'&&(cat==='全部'||here.length)?'on':'off'}">${pos==='mid'?'四商':h}${sells?`<span>${sells}</span>`:''}${here.length?`<div class="cells">${here.map(x=>sym(best(Object.values(x.goods)),n)).join('')}</div>`:''}</div>`}).join('')+'<div class="dot"></div>';
+  const cells=h=>STALLS.filter(x=>x.hall===h&&(cat==='全部'||x.cat===cat));
+  const sq=(a,n)=>a.map(x=>sym(best(Object.values(x.goods)),n)).join('');
+  $('#map').innerHTML=PLACES.map(([h,sells,pos])=>{const here=cells(h),off=cat!=='全部'&&!here.length?'off':'';
+    if(pos==='mid')return `${ring(off)}<div class="midn">四商</div>${here.length?`<div class="cells c4">${sq(here,14)}</div>`:''}`;
+    return `<div class="hall ${pos} ${off}" style="${mc(h)}"><div class="top">${seal(h,22)}${h}</div><span>${sells}</span>${here.length?`<div class="cells">${sq(here,here.length>4?12:16)}</div>`:''}${here.length?'':art(MALL[h][3],38)}</div>`}).join('')+'<div class="dot"></div>';
   const r=byCat(cat);$('#listhead').textContent=`${cat==='全部'?'全部攤位':cat}｜${r.length} 攤，離你最近排前面`;
   const L=$('#list');L.innerHTML='';L.scrollTop=0;
   r.forEach(({s,st})=>{const b=document.createElement('button');b.type='button';b.className='row';
-    b.innerHTML=`${sym(st,26)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${s.hall}｜走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}</span>`;
-    b.addEventListener('click',()=>openStall(s,'home'));L.appendChild(b)})}
+    b.innerHTML=`${art(s.pic,42)}<span class="mid"><span class="nm">${s.name}</span><span class="sb">${tag(s.hall)}走 ${s.walk} 分鐘</span></span><span class="st ${st}">${LABEL[st]}</span>${sym(st,20)}`;
+    b.addEventListener('click',()=>openStall(s,'home'));L.appendChild(b)});
+  L.insertAdjacentHTML('beforeend','<p style="font-size:12px;line-height:18px;color:#5A6190;margin:12px 0">商場顏色和壹貳參肆的編號，參考縣府提供的「屏東市中央市場藝術介入空間行動計畫」導覽圖，插圖是我們自己重畫的。攤位和存量是示意資料。</p>')}
 home('魚肉');
 tap(up(find('home','大字'),1),()=>show('big'));
 // ---- stall
 function openStall(s,from){stall=s;backTo=from;
   $('#backlabel').textContent=from==='home'?'回地圖':'回去選攤位';
-  $('#stallname').textContent=s.name;$('#stallhall').textContent=s.hall;$('#stallwalk').textContent=`從傘亭走 ${s.walk} 分鐘`;$('#stallupd').textContent='攤商 '+ago(s.upd);
+  $('#stallname').textContent=s.name;$('#stallhall').innerHTML=tag(s.hall);$('#stallart').innerHTML=art(s.pic,84);$('#stallwalk').textContent=`從傘亭走 ${s.walk} 分鐘`;$('#stallupd').textContent='攤商 '+ago(s.upd);
   const G=$('#goods');G.innerHTML='';
   Object.entries(s.goods).forEach(([g,st])=>{const ok='fh'.includes(st),b=document.createElement('button');b.type='button';b.className='pick good';b.dataset.g=g;
     b.setAttribute('role','checkbox');b.setAttribute('aria-checked','false');b.setAttribute('aria-disabled',!ok);
@@ -298,7 +347,8 @@ slots.forEach(s=>tap(s,()=>{slots.forEach(x=>{x.style.background='#fff';x.style.
 const pill=all($('#s-done'),'span').find(x=>x.textContent.includes('來拿'));
 function finish(s,goods){stall=s;const[h,m]=slot.split(':').map(Number),e=new Date(0,0,0,h,m+15);
   pill.textContent=`今天 ${slot} 來拿，留到 ${String(e.getHours()).padStart(2,'0')}:${String(e.getMinutes()).padStart(2,'0')}`;
-  $('#donegoods').textContent=goods.join('、')+(goods.length>1?'　各 1 份':'　1 份');$('#donestall').textContent=`${s.name}｜${s.hall}`;show('done')}
+  $('#donegoods').textContent=goods.join('、')+(goods.length>1?'　各 1 份':'　1 份');$('#donestall').textContent=`${s.name}｜${s.hall}`;
+  $('#doneart').innerHTML=art(s.pic,48);$('#doneseal').innerHTML=seal(s.hall,52,true);show('done')}
 tap(up(find('stall','預訂留貨'),1),()=>{const g=all($('#goods'),'[aria-checked="true"]').map(b=>b.dataset.g);
   if(!g.length){toast('先選一樣要留的貨');return}finish(stall,g)});
 // ---- done
